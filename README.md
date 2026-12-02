@@ -27,6 +27,15 @@ Rules the shape expresses:
 |---------|-------------|
 | sheep-dog-mgmt-maven-plugin | Management Maven plugin for release coordination |
 
+## Build Order
+
+Runs after sheep-dog-svc and before sheep-dog-cli: ops deploys the svc images, and cli's integration tests call those services. Cross-repo order: core → ide → svc → ops → cli (see sheep-dog-specs/site/tools/tools-overview.md).
+
+```
+sheep-dog-mgmt-maven-plugin
+  -> sheep-dog
+```
+
 ## Reusable Workflows
 
 The `.github/workflows/` directory contains reusable workflows called by the other repos:
