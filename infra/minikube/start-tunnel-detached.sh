@@ -55,6 +55,11 @@ disown
 
 sleep 3
 
+# The root tunnel creates ~/.minikube/tunnels.json as root; hand it back to the
+# user so a later non-root `minikube tunnel` (setup-cluster-local.sh) can write it.
+TUNNELS_JSON="$HOME/.minikube/tunnels.json"
+[[ -e "$TUNNELS_JSON" ]] && echo "$SUDO_PASSWORD" | sudo -S chown "$(id -u):$(id -g)" "$TUNNELS_JSON" 2>/dev/null || true
+
 if ! pgrep -f "minikube tunnel" >/dev/null; then
     echo "ERROR: tunnel did not start. Last log lines:" >&2
     tail -10 "$LOG_FILE" >&2

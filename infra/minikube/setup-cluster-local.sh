@@ -67,5 +67,12 @@ kubectl patch svc ingress-nginx-controller -n ingress-nginx -p '{"spec":{"type":
 echo "Done! Ingress controller should now be LoadBalancer type."
 kubectl get svc -n ingress-nginx
 
+# A root tunnel (start-tunnel-detached.sh) leaves ~/.minikube/tunnels.json root-owned;
+# a non-root tunnel then fails with "failed to register tunnel: permission denied".
+TUNNELS_JSON="$HOME/.minikube/tunnels.json"
+if [[ -e "$TUNNELS_JSON" && ! -w "$TUNNELS_JSON" ]]; then
+    sudo chown "$(id -u):$(id -g)" "$TUNNELS_JSON"
+fi
+
 echo "Starting tunnel (update /etc/hosts with the EXTERNAL-IP from above)"
 minikube tunnel
