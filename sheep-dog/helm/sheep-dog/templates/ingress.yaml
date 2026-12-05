@@ -23,6 +23,13 @@ spec:
                 name: sheep-dog-uml-api-svc
                 port:
                   number: 80
+          - path: /markdown
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-uml-api-svc
+                port:
+                  number: 80
           - path: /uml
             pathType: Prefix
             backend:
