@@ -29,6 +29,7 @@ on:
           - sheep-dog-mgmt-maven-plugin
           - sheep-dog
           - sheepdogasciidoc.parent
+          - sheepdogsheepmark.parent
           - sheepdogcucumber.parent
           - sheepdogeclipseplugin.parent
           - sheep-dog-vscode-plugin
