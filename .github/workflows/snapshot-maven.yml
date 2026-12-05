@@ -30,7 +30,7 @@ on:
           - sheep-dog-svc-maven-plugin
           - sheep-dog-vscode-plugin
           - sheepdogasciidoc.parent
-          - sheepdogsheepmark.parent
+          - sheepdogmarkdown.parent
           - sheepdogcucumber.parent
           - sheepdogeclipseplugin.parent
 jobs:
