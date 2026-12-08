@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the sheep-dog smoke test: asciidoctor-to-uml maven build against the
+# Run the sheep-dog smoke test: markdown-to-uml maven build against the
 # deployed ingress, used after setup-namespace to verify the namespace is
 # healthy end-to-end.
 #
@@ -25,6 +25,6 @@ if [[ ! -d "$FEATURES_DIR" ]]; then
 fi
 
 cd "$FEATURES_DIR"
-mvn org.farhan:sheep-dog-svc-maven-plugin:asciidoctor-to-uml \
+mvn org.farhan:sheep-dog-svc-maven-plugin:markdown-to-uml \
     -Dtags="svc-maven-plugin" \
     -Dhost="$HOST"

@@ -25,9 +25,9 @@ spec:
               value: "INFO"
             - name: LOG_PATH
               value: "/logs"
-            - name: SHEEPDOG_ASCIIDOC_HOST
+            - name: SHEEPDOG_MARKDOWN_HOST
               value: sheep-dog-uml-api-svc
-            - name: SHEEPDOG_ASCIIDOC_PORT
+            - name: SHEEPDOG_MARKDOWN_PORT
               value: "80"
             - name: SHEEPDOG_CUCUMBER_HOST
               value: sheep-dog-cucumber-gen-svc
