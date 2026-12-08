@@ -28,10 +28,8 @@ on:
           - sheep-dog-grammar
           - sheep-dog-mgmt-maven-plugin
           - sheep-dog
-          - sheepdogasciidoc.parent
           - sheepdogmarkdown.parent
           - sheepdogcucumber.parent
-          - sheepdogeclipseplugin.parent
           - sheep-dog-vscode-plugin
       preparation_goals:
         description: 'Goals passed to the inner mvn deploy invocation. Comma-separated.'

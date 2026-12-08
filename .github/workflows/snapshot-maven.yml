@@ -29,10 +29,8 @@ on:
           - sheep-dog-mgmt-maven-plugin
           - sheep-dog-svc-maven-plugin
           - sheep-dog-vscode-plugin
-          - sheepdogasciidoc.parent
           - sheepdogmarkdown.parent
           - sheepdogcucumber.parent
-          - sheepdogeclipseplugin.parent
 jobs:
   build:
     runs-on: [farhan5248-runners]

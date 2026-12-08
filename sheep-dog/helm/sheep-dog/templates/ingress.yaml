@@ -16,13 +16,6 @@ spec:
       http:
         paths:
           {{- if .Values.umlApi.enabled }}
-          - path: /asciidoctor
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-uml-api-svc
-                port:
-                  number: 80
           - path: /markdown
             pathType: Prefix
             backend:
