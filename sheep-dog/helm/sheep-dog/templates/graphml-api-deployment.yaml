@@ -37,10 +37,6 @@ spec:
               value: artemis
             - name: SPRING_ARTEMIS_PASSWORD
               value: artemis
-            # sheep-dog-mbt-svc is co-deployed in this namespace (rendered iff graphmlApi.enabled),
-            # so reach it in-cluster rather than via the sheep-dog ingress (#475/#486/#502/#534).
-            - name: MBT_SVC_URL
-              value: http://sheep-dog-mbt-svc:80
             {{- if .Values.graphmlApi.githubSecretName }}
             # GitHub token for pushing the graphml model to the private specs repo
             # (sheep-dog-main#503). The Secret is created out-of-band on the cluster

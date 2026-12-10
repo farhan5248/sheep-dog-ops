@@ -24,10 +24,6 @@ images:
     repository: nexus-docker.sheepdog.io/sheep-dog-mcp-svc
     tag: "1.59"
     pullPolicy: Always
-  mbtSvc:
-    repository: nexus-docker.sheepdog.io/sheep-dog-mbt-svc
-    tag: "1.46"
-    pullPolicy: Always
 
 # Ingress host for the sheep-dog ingress.
 # Set on dev/qa (local minikube with hosts file entries). Leave empty on prod
@@ -48,11 +44,8 @@ pvcStorageClass: standard
 #   graphmlApi / umlApi  -> (amq + repo, both derived below)
 #   cucumberGen               -> umlApi (+ amq + repo)
 #   mcp                       -> umlApi + cucumberGen (+ amq; mcp needs no repo)
-#   graphmlApi                -> mbtSvc (graphml-to-graphwalker, #475)
 # amq and the shared repo PVC are NOT toggled directly: they render iff any of
-# umlApi/cucumberGen/graphmlApi is enabled. sheep-dog-mbt-svc has its own
-# mbtSvc.enabled flag (its own failsafe deploys just itself) but ALSO renders
-# whenever graphmlApi is enabled, since graphml-to-graphwalker consumes it.
+# umlApi/cucumberGen/graphmlApi is enabled.
 
 # PVC sizes + enable flag per component
 umlApi:
@@ -69,13 +62,6 @@ graphmlApi:
   githubSecretName: graphwalker-github
   githubSecretKey: token
 mcp:
-  enabled: true
-# Permanent MBT path/model wrapper service (sheep-dog-main#462/#502/#534).
-# graphml-to-graphwalker reaches it in-cluster at http://sheep-dog-mbt-svc:80; the
-# d3.js viewer (#497) and the mbt-svc failsafe ITs reach it via the sheep-dog
-# ingress (/paths, /models). No git token any more — the model lives only in the
-# service's memory (#534).
-mbtSvc:
   enabled: true
 # Repo volume mounted at /repo by uml-api-svc, graphml-api-svc and
 # cucumber-gen-svc, each under its own per-service subtree

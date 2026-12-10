@@ -27,7 +27,6 @@
         <sheep-dog-uml-api-svc.version>1.61-SNAPSHOT</sheep-dog-uml-api-svc.version>
         <sheep-dog-cucumber-gen-svc.version>1.66-SNAPSHOT</sheep-dog-cucumber-gen-svc.version>
         <sheep-dog-graphml-api-svc.version>1.54-SNAPSHOT</sheep-dog-graphml-api-svc.version>
-        <sheep-dog-mbt-svc.version>1.47-SNAPSHOT</sheep-dog-mbt-svc.version>
         <sheep-dog-mcp-svc.version>1.60-SNAPSHOT</sheep-dog-mcp-svc.version>
     </properties>
 
@@ -90,12 +89,6 @@
         </dependency>
         <dependency>
             <groupId>org.farhan</groupId>
-            <artifactId>sheep-dog-mbt-svc</artifactId>
-            <version>${sheep-dog-mbt-svc.version}</version>
-            <type>pom</type>
-        </dependency>
-        <dependency>
-            <groupId>org.farhan</groupId>
             <artifactId>sheep-dog-mcp-svc</artifactId>
             <version>${sheep-dog-mcp-svc.version}</version>
             <type>pom</type>
@@ -127,7 +120,6 @@
                         <sheep-dog-uml-api-svc.version>umlApi</sheep-dog-uml-api-svc.version>
                         <sheep-dog-cucumber-gen-svc.version>cucumberGen</sheep-dog-cucumber-gen-svc.version>
                         <sheep-dog-graphml-api-svc.version>graphmlApi</sheep-dog-graphml-api-svc.version>
-                        <sheep-dog-mbt-svc.version>mbtSvc</sheep-dog-mbt-svc.version>
                         <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>
                     </imageTagMap>
                     <valuesYamlPath>helm/sheep-dog/values.yaml</valuesYamlPath>
