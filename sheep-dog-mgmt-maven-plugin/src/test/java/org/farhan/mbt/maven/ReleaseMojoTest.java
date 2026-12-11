@@ -65,12 +65,12 @@ class ReleaseMojoTest {
 		File pom = new File(dir, "pom.xml");
 		Files.write(pom.toPath(), ("<project>\n"
 				+ "  <properties>\n"
-				+ "    <sheep-dog-graphml-api-svc.version>1.5</sheep-dog-graphml-api-svc.version>\n"
+				+ "    <sheep-dog-pit-api-svc.version>1.5</sheep-dog-pit-api-svc.version>\n"
 				+ "    <sheep-dog-mcp-svc.version>1.31</sheep-dog-mcp-svc.version>\n"
 				+ "  </properties>\n"
 				+ "  <build><plugins><plugin><configuration>\n"
 				+ "    <imageTagMap>\n"
-				+ "      <sheep-dog-graphml-api-svc.version>graphmlApi</sheep-dog-graphml-api-svc.version>\n"
+				+ "      <sheep-dog-pit-api-svc.version>pitApi</sheep-dog-pit-api-svc.version>\n"
 				+ "      <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>\n"
 				+ "    </imageTagMap>\n"
 				+ "  </configuration></plugin></plugins></build>\n"
@@ -78,7 +78,7 @@ class ReleaseMojoTest {
 
 		Map<String, String> versions = mojo.extractVersionProperties(pom);
 
-		assertEquals("1.5", versions.get("sheep-dog-graphml-api-svc.version"));
+		assertEquals("1.5", versions.get("sheep-dog-pit-api-svc.version"));
 		assertEquals("1.31", versions.get("sheep-dog-mcp-svc.version"));
 	}
 }

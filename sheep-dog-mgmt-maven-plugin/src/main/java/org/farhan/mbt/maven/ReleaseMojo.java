@@ -36,7 +36,7 @@ public class ReleaseMojo extends AbstractMojo {
 	// sheep-dog umbrella chart pom to publish versioned image references
 	// alongside the chart release. Each map entry is
 	// <pom-property-name> -> <values.yaml-service-block-key>, e.g.
-	// uml-api-svc.version -> umlApi. The pom property must
+	// pst-api-svc.version -> pstApi. The pom property must
 	// already be resolved to a concrete version (versions-maven-plugin
 	// runs before this mojo), and the values.yaml must have a matching
 	// block under `images:` with a `tag:` line to rewrite.
@@ -199,7 +199,7 @@ public class ReleaseMojo extends AbstractMojo {
 		// Scan only the top-level <properties> block. The same <name.version>
 		// element names are reused as tags inside the release plugin's
 		// <imageTagMap> config (property-name -> chart-key, e.g.
-		// <sheep-dog-graphml-api-svc.version>graphmlApi</...>), and that block
+		// <sheep-dog-pit-api-svc.version>pitApi</...>), and that block
 		// follows <properties>. A document-wide scan with last-wins put() lets
 		// those chart-key values shadow the real versions, so before/after
 		// snapshots come out identical and every dependency-only release is

@@ -1,16 +1,16 @@
-{{- if .Values.graphmlApi.enabled }}
+{{- if .Values.pitApi.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: sheep-dog-graphml-api-svc-pvc
+  name: sheep-dog-pit-api-svc-pvc
   labels:
     app: sheep-dog
-    component: sheep-dog-graphml-api-svc
+    component: sheep-dog-pit-api-svc
 spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: {{ .Values.pvcStorageClass | quote }}
   resources:
     requests:
-      storage: {{ .Values.graphmlApi.pvcSize | quote }}
+      storage: {{ .Values.pitApi.pvcSize | quote }}
 {{- end }}

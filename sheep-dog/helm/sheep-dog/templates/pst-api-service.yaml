@@ -1,0 +1,17 @@
+{{- if .Values.pstApi.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: sheep-dog-pst-api-svc
+  labels:
+    app: sheep-dog
+    component: sheep-dog-pst-api-svc
+spec:
+  selector:
+    component: sheep-dog-pst-api-svc
+  ports:
+    - name: sheep-dog-pst-api-svc
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+{{- end }}

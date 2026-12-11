@@ -1,34 +1,34 @@
-{{- if .Values.graphmlApi.enabled }}
+{{- if .Values.pstApi.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sheep-dog-graphml-api-svc
+  name: sheep-dog-pst-api-svc
   labels:
     app: sheep-dog
-    component: sheep-dog-graphml-api-svc
+    component: sheep-dog-pst-api-svc
 spec:
   selector:
     matchLabels:
-      component: sheep-dog-graphml-api-svc
+      component: sheep-dog-pst-api-svc
   template:
     metadata:
       labels:
         app: sheep-dog
-        component: sheep-dog-graphml-api-svc
+        component: sheep-dog-pst-api-svc
     spec:
       containers:
-        - name: sheep-dog-graphml-api-svc
-          image: "{{ .Values.images.graphmlApi.repository }}:{{ .Values.images.graphmlApi.tag }}"
-          imagePullPolicy: {{ .Values.images.graphmlApi.pullPolicy | quote }}
+        - name: sheep-dog-pst-api-svc
+          image: "{{ .Values.images.pstApi.repository }}:{{ .Values.images.pstApi.tag }}"
+          imagePullPolicy: {{ .Values.images.pstApi.pullPolicy | quote }}
           env:
             - name: JAVA_OPTS
-              value: "-Xmx1g -Xms256m"
+              value: "-Xmx3g -Xms1g"
             - name: LOG_LEVEL
               value: "INFO"
             - name: LOG_PATH
               value: "/logs"
             - name: SHEEPDOG_REPO_BASEDIR
-              value: "/repo/graphml-api-svc/"
+              value: "/repo/pst-api-svc/"
             - name: SPRING_ARTEMIS_HOST
               value: sheep-dog-amq
             - name: SPRING_ARTEMIS_PORT
@@ -37,21 +37,11 @@ spec:
               value: artemis
             - name: SPRING_ARTEMIS_PASSWORD
               value: artemis
-            {{- if .Values.graphmlApi.githubSecretName }}
-            # GitHub token for pushing the graphml model to the private specs repo
-            # (sheep-dog-main#503). The Secret is created out-of-band on the cluster
-            # (the graphwalker-github Secret) — never in git.
-            - name: GITHUB_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .Values.graphmlApi.githubSecretName }}
-                  key: {{ .Values.graphmlApi.githubSecretKey | default "token" }}
-            {{- end }}
           ports:
             - containerPort: 8080
           livenessProbe:
             httpGet:
-              path: /sheep-dog-graphml-api-svc/actuator/health
+              path: /sheep-dog-pst-api-svc/actuator/health
               port: 8080
             initialDelaySeconds: 120
             periodSeconds: 10
@@ -64,15 +54,15 @@ spec:
               mountPath: /repo
           resources:
             limits:
-              memory: "1536Mi"
+              memory: "4Gi"
               cpu: "500m"
             requests:
-              memory: "512Mi"
+              memory: "2Gi"
               cpu: "250m"
       volumes:
         - name: logs-volume
           persistentVolumeClaim:
-            claimName: sheep-dog-graphml-api-svc-pvc
+            claimName: sheep-dog-pst-api-svc-pvc
         - name: repo-volume
           persistentVolumeClaim:
             claimName: sheep-dog-repo-pvc

@@ -1,34 +1,34 @@
-{{- if .Values.umlApi.enabled }}
+{{- if .Values.pitApi.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sheep-dog-uml-api-svc
+  name: sheep-dog-pit-api-svc
   labels:
     app: sheep-dog
-    component: sheep-dog-uml-api-svc
+    component: sheep-dog-pit-api-svc
 spec:
   selector:
     matchLabels:
-      component: sheep-dog-uml-api-svc
+      component: sheep-dog-pit-api-svc
   template:
     metadata:
       labels:
         app: sheep-dog
-        component: sheep-dog-uml-api-svc
+        component: sheep-dog-pit-api-svc
     spec:
       containers:
-        - name: sheep-dog-uml-api-svc
-          image: "{{ .Values.images.umlApi.repository }}:{{ .Values.images.umlApi.tag }}"
-          imagePullPolicy: {{ .Values.images.umlApi.pullPolicy | quote }}
+        - name: sheep-dog-pit-api-svc
+          image: "{{ .Values.images.pitApi.repository }}:{{ .Values.images.pitApi.tag }}"
+          imagePullPolicy: {{ .Values.images.pitApi.pullPolicy | quote }}
           env:
             - name: JAVA_OPTS
-              value: "-Xmx3g -Xms1g"
+              value: "-Xmx1g -Xms256m"
             - name: LOG_LEVEL
               value: "INFO"
             - name: LOG_PATH
               value: "/logs"
             - name: SHEEPDOG_REPO_BASEDIR
-              value: "/repo/uml-api-svc/"
+              value: "/repo/pit-api-svc/"
             - name: SPRING_ARTEMIS_HOST
               value: sheep-dog-amq
             - name: SPRING_ARTEMIS_PORT
@@ -37,11 +37,21 @@ spec:
               value: artemis
             - name: SPRING_ARTEMIS_PASSWORD
               value: artemis
+            {{- if .Values.pitApi.githubSecretName }}
+            # GitHub token for pushing the graphml model to the private specs repo
+            # (sheep-dog-main#503). The Secret is created out-of-band on the cluster
+            # (the graphwalker-github Secret) — never in git.
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.pitApi.githubSecretName }}
+                  key: {{ .Values.pitApi.githubSecretKey | default "token" }}
+            {{- end }}
           ports:
             - containerPort: 8080
           livenessProbe:
             httpGet:
-              path: /sheep-dog-uml-api-svc/actuator/health
+              path: /sheep-dog-pit-api-svc/actuator/health
               port: 8080
             initialDelaySeconds: 120
             periodSeconds: 10
@@ -54,15 +64,15 @@ spec:
               mountPath: /repo
           resources:
             limits:
-              memory: "4Gi"
+              memory: "1536Mi"
               cpu: "500m"
             requests:
-              memory: "2Gi"
+              memory: "512Mi"
               cpu: "250m"
       volumes:
         - name: logs-volume
           persistentVolumeClaim:
-            claimName: sheep-dog-uml-api-svc-pvc
+            claimName: sheep-dog-pit-api-svc-pvc
         - name: repo-volume
           persistentVolumeClaim:
             claimName: sheep-dog-repo-pvc

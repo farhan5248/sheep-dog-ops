@@ -24,9 +24,9 @@
              these to the latest releases in Nexus on `mvn ...:release`.
              sheep-dog-mgmt then reads the resolved values from project
              properties and writes them into values.yaml via imageTagMap. -->
-        <sheep-dog-uml-api-svc.version>1.61-SNAPSHOT</sheep-dog-uml-api-svc.version>
+        <sheep-dog-pst-api-svc.version>1.61-SNAPSHOT</sheep-dog-pst-api-svc.version>
         <sheep-dog-cucumber-gen-svc.version>1.66-SNAPSHOT</sheep-dog-cucumber-gen-svc.version>
-        <sheep-dog-graphml-api-svc.version>1.55-SNAPSHOT</sheep-dog-graphml-api-svc.version>
+        <sheep-dog-pit-api-svc.version>1.55-SNAPSHOT</sheep-dog-pit-api-svc.version>
         <sheep-dog-mcp-svc.version>1.60-SNAPSHOT</sheep-dog-mcp-svc.version>
     </properties>
 
@@ -71,8 +71,8 @@
              (packaging=pom, no compile phase). -->
         <dependency>
             <groupId>org.farhan</groupId>
-            <artifactId>sheep-dog-uml-api-svc</artifactId>
-            <version>${sheep-dog-uml-api-svc.version}</version>
+            <artifactId>sheep-dog-pst-api-svc</artifactId>
+            <version>${sheep-dog-pst-api-svc.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -83,8 +83,8 @@
         </dependency>
         <dependency>
             <groupId>org.farhan</groupId>
-            <artifactId>sheep-dog-graphml-api-svc</artifactId>
-            <version>${sheep-dog-graphml-api-svc.version}</version>
+            <artifactId>sheep-dog-pit-api-svc</artifactId>
+            <version>${sheep-dog-pit-api-svc.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -117,9 +117,9 @@
                          rewrites `    tag:` under each listed block with
                          the resolved property value. -->
                     <imageTagMap>
-                        <sheep-dog-uml-api-svc.version>umlApi</sheep-dog-uml-api-svc.version>
+                        <sheep-dog-pst-api-svc.version>pstApi</sheep-dog-pst-api-svc.version>
                         <sheep-dog-cucumber-gen-svc.version>cucumberGen</sheep-dog-cucumber-gen-svc.version>
-                        <sheep-dog-graphml-api-svc.version>graphmlApi</sheep-dog-graphml-api-svc.version>
+                        <sheep-dog-pit-api-svc.version>pitApi</sheep-dog-pit-api-svc.version>
                         <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>
                     </imageTagMap>
                     <valuesYamlPath>helm/sheep-dog/values.yaml</valuesYamlPath>

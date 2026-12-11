@@ -16,13 +16,13 @@ on:
         options:
           - darmok-maven-plugin
           - sheep-dog
-          - sheep-dog-uml-api
-          - sheep-dog-uml-api-svc
+          - sheep-dog-pst-api
+          - sheep-dog-pst-api-svc
           - sheep-dog-cucumber-gen
           - sheep-dog-cucumber-gen-svc
           - sheep-dog-graph-plugin
-          - sheep-dog-graphml-api
-          - sheep-dog-graphml-api-svc
+          - sheep-dog-pit-api
+          - sheep-dog-pit-api-svc
           - sheep-dog-grammar
           - sheep-dog-gw-svc
           - sheep-dog-mcp-svc

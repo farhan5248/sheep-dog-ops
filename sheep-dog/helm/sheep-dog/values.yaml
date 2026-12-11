@@ -8,16 +8,16 @@ images:
     repository: apache/activemq-artemis
     tag: "2.41.0"
     pullPolicy: IfNotPresent
-  umlApi:
-    repository: nexus-docker.sheepdog.io/sheep-dog-uml-api-svc
+  pstApi:
+    repository: nexus-docker.sheepdog.io/sheep-dog-pst-api-svc
     tag: "1.60"
     pullPolicy: Always
   cucumberGen:
     repository: nexus-docker.sheepdog.io/sheep-dog-cucumber-gen-svc
     tag: "1.65"
     pullPolicy: Always
-  graphmlApi:
-    repository: nexus-docker.sheepdog.io/sheep-dog-graphml-api-svc
+  pitApi:
+    repository: nexus-docker.sheepdog.io/sheep-dog-pit-api-svc
     tag: "1.54"
     pullPolicy: Always
   mcp:
@@ -32,7 +32,7 @@ images:
 ingress:
   host: ""
 
-# PVC storage class applied to all PVCs (uml-api logs, cucumber-gen logs,
+# PVC storage class applied to all PVCs (pst-api logs, cucumber-gen logs,
 # shared repo). "standard" for minikube, "gp2" for AWS EKS.
 pvcStorageClass: standard
 
@@ -41,32 +41,32 @@ pvcStorageClass: standard
 # sandbox node). Defaults are all-on so existing deploys are unchanged.
 #
 # Dependency closure — enabling a service requires its deps to be enabled too:
-#   graphmlApi / umlApi  -> (amq + repo, both derived below)
-#   cucumberGen               -> umlApi (+ amq + repo)
-#   mcp                       -> umlApi + cucumberGen (+ amq; mcp needs no repo)
+#   pitApi / pstApi  -> (amq + repo, both derived below)
+#   cucumberGen               -> pstApi (+ amq + repo)
+#   mcp                       -> pstApi + cucumberGen (+ amq; mcp needs no repo)
 # amq and the shared repo PVC are NOT toggled directly: they render iff any of
-# umlApi/cucumberGen/graphmlApi is enabled.
+# pstApi/cucumberGen/pitApi is enabled.
 
 # PVC sizes + enable flag per component
-umlApi:
+pstApi:
   enabled: true
   pvcSize: 1Gi
 cucumberGen:
   enabled: true
   pvcSize: 1Gi
-graphmlApi:
+pitApi:
   enabled: true
   pvcSize: 1Gi
-  # graphml-api-svc pushes the graphml model to git (sheep-dog-main#503), via an
+  # pit-api-svc pushes the graphml model to git (sheep-dog-main#503), via an
   # out-of-band GitHub token Secret — only the name/key live here.
   githubSecretName: graphwalker-github
   githubSecretKey: token
 mcp:
   enabled: true
-# Repo volume mounted at /repo by uml-api-svc, graphml-api-svc and
+# Repo volume mounted at /repo by pst-api-svc, pit-api-svc and
 # cucumber-gen-svc, each under its own per-service subtree
 # (/repo/<service>/) so a per-tag clear can never wipe another service's
-# files (#602). UML model transfer between uml-api and cucumber-gen is REST
+# files (#602). UML model transfer between pst-api and cucumber-gen is REST
 # now (#199/#577); the PVC no longer bridges a cross-service dependency.
 # RWO works on single-node minikube because the pods land on the same node;
 # multi-node will need RWX.

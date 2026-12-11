@@ -15,26 +15,26 @@ spec:
       {{- end }}
       http:
         paths:
-          {{- if .Values.umlApi.enabled }}
+          {{- if .Values.pstApi.enabled }}
           - path: /markdown
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-api-svc
+                name: sheep-dog-pst-api-svc
                 port:
                   number: 80
           - path: /uml
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-api-svc
+                name: sheep-dog-pst-api-svc
                 port:
                   number: 80
-          - path: /sheep-dog-uml-api-svc/actuator
+          - path: /sheep-dog-pst-api-svc/actuator
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-api-svc
+                name: sheep-dog-pst-api-svc
                 port:
                   number: 80
           {{- end }}
@@ -54,26 +54,26 @@ spec:
                 port:
                   number: 80
           {{- end }}
-          {{- if .Values.graphmlApi.enabled }}
+          {{- if .Values.pitApi.enabled }}
           - path: /graphmlmodel
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-graphml-api-svc
+                name: sheep-dog-pit-api-svc
                 port:
                   number: 80
           - path: /graphml
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-graphml-api-svc
+                name: sheep-dog-pit-api-svc
                 port:
                   number: 80
-          - path: /sheep-dog-graphml-api-svc/actuator
+          - path: /sheep-dog-pit-api-svc/actuator
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-graphml-api-svc
+                name: sheep-dog-pit-api-svc
                 port:
                   number: 80
           {{- end }}
