@@ -10,19 +10,19 @@ images:
     pullPolicy: IfNotPresent
   pstApi:
     repository: nexus-docker.sheepdog.io/sheep-dog-pst-api-svc
-    tag: "1.61"
+    tag: "1.62"
     pullPolicy: Always
   cucumberGen:
     repository: nexus-docker.sheepdog.io/sheep-dog-cucumber-gen-svc
-    tag: "1.66"
+    tag: "1.67"
     pullPolicy: Always
   pitApi:
     repository: nexus-docker.sheepdog.io/sheep-dog-pit-api-svc
-    tag: "1.55"
+    tag: "1.56"
     pullPolicy: Always
   mcp:
     repository: nexus-docker.sheepdog.io/sheep-dog-mcp-svc
-    tag: "1.60"
+    tag: "1.61"
     pullPolicy: Always
 
 # Ingress host for the sheep-dog ingress.
