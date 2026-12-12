@@ -37,16 +37,6 @@ spec:
               value: artemis
             - name: SPRING_ARTEMIS_PASSWORD
               value: artemis
-            {{- if .Values.pitApi.githubSecretName }}
-            # GitHub token for pushing the graphml model to the private specs repo
-            # (sheep-dog-main#503). The Secret is created out-of-band on the cluster
-            # (the graphwalker-github Secret) — never in git.
-            - name: GITHUB_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .Values.pitApi.githubSecretName }}
-                  key: {{ .Values.pitApi.githubSecretKey | default "token" }}
-            {{- end }}
           ports:
             - containerPort: 8080
           livenessProbe:

@@ -57,10 +57,6 @@ cucumberGen:
 pitApi:
   enabled: true
   pvcSize: 1Gi
-  # pit-api-svc pushes the graphml model to git (sheep-dog-main#503), via an
-  # out-of-band GitHub token Secret — only the name/key live here.
-  githubSecretName: graphwalker-github
-  githubSecretKey: token
 mcp:
   enabled: true
 # Repo volume mounted at /repo by pst-api-svc, pit-api-svc and

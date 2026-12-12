@@ -55,21 +55,6 @@ spec:
                   number: 80
           {{- end }}
           {{- if .Values.pitApi.enabled }}
-          - path: /graphmlmodel
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-pit-api-svc
-                port:
-                  number: 80
-          - path: /graphml
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-pit-api-svc
-                port:
-                  number: 80
-          # The UML State Machine twins of /graphmlmodel and /graphml (sheep-dog-main#638).
           - path: /pitemfmodel
             pathType: Prefix
             backend:
