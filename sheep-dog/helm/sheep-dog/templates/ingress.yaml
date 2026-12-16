@@ -69,6 +69,21 @@ spec:
                 name: sheep-dog-pit-api-svc
                 port:
                   number: 80
+          # The markdown (Xtext) twins of /pitemfmodel and /pitemf (sheep-dog-main#480).
+          - path: /pitxtxmodel
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-pit-api-svc
+                port:
+                  number: 80
+          - path: /pitxtx
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-pit-api-svc
+                port:
+                  number: 80
           - path: /sheep-dog-pit-api-svc/actuator
             pathType: Prefix
             backend:
