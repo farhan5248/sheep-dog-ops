@@ -30,6 +30,7 @@ on:
           - sheep-dog
           - sheepdogmarkdown.parent
           - sheepdogcucumber.parent
+          - sheepdogumlmark.parent
           - sheep-dog-vscode-plugin
       preparation_goals:
         description: 'Goals passed to the inner mvn deploy invocation. Comma-separated.'

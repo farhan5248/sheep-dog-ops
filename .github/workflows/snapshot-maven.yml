@@ -31,6 +31,7 @@ on:
           - sheep-dog-vscode-plugin
           - sheepdogmarkdown.parent
           - sheepdogcucumber.parent
+          - sheepdogumlmark.parent
 jobs:
   build:
     runs-on: [farhan5248-runners]
