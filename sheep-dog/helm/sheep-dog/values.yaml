@@ -18,7 +18,7 @@ images:
     pullPolicy: Always
   pitApi:
     repository: nexus-docker.sheepdog.io/sheep-dog-pit-api-svc
-    tag: "1.59"
+    tag: "1.60"
     pullPolicy: Always
   mcp:
     repository: nexus-docker.sheepdog.io/sheep-dog-mcp-svc
