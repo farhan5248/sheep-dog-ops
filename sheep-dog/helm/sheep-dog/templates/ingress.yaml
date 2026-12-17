@@ -16,21 +16,7 @@ spec:
       http:
         paths:
           {{- if .Values.pstApi.enabled }}
-          - path: /markdown
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-pst-api-svc
-                port:
-                  number: 80
-          - path: /uml
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-pst-api-svc
-                port:
-                  number: 80
-          # The markdown (Xtext) twins of /uml and /markdown (sheep-dog-main#633).
+          # The UML Interaction model written as markdown (sheep-dog-main#633, #643).
           - path: /pstxtxmodel
             pathType: Prefix
             backend:
@@ -54,14 +40,7 @@ spec:
                   number: 80
           {{- end }}
           {{- if .Values.cucumberGen.enabled }}
-          - path: /cucumber
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-cucumber-gen-svc
-                port:
-                  number: 80
-          # The markdown (Xtext) twin of /cucumber (sheep-dog-main#633).
+          # Reads and writes the UML Interaction model written as markdown (sheep-dog-main#633, #643).
           - path: /pstxtxcucumber
             pathType: Prefix
             backend:
