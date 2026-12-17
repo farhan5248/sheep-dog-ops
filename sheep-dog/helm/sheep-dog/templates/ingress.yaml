@@ -30,6 +30,21 @@ spec:
                 name: sheep-dog-pst-api-svc
                 port:
                   number: 80
+          # The markdown (Xtext) twins of /uml and /markdown (sheep-dog-main#633).
+          - path: /pstxtxmodel
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-pst-api-svc
+                port:
+                  number: 80
+          - path: /pstxtx
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-pst-api-svc
+                port:
+                  number: 80
           - path: /sheep-dog-pst-api-svc/actuator
             pathType: Prefix
             backend:
@@ -40,6 +55,14 @@ spec:
           {{- end }}
           {{- if .Values.cucumberGen.enabled }}
           - path: /cucumber
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-cucumber-gen-svc
+                port:
+                  number: 80
+          # The markdown (Xtext) twin of /cucumber (sheep-dog-main#633).
+          - path: /pstxtxcucumber
             pathType: Prefix
             backend:
               service:
