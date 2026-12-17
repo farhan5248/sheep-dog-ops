@@ -1,0 +1,17 @@
+{{- if .Values.umlPitApi.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: sheep-dog-uml-pit-api-svc
+  labels:
+    app: sheep-dog
+    component: sheep-dog-uml-pit-api-svc
+spec:
+  selector:
+    component: sheep-dog-uml-pit-api-svc
+  ports:
+    - name: sheep-dog-uml-pit-api-svc
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+{{- end }}

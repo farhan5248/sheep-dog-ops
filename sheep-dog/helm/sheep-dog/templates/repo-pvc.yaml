@@ -1,4 +1,4 @@
-{{- if or .Values.pstApi.enabled .Values.cucumberGen.enabled .Values.pitApi.enabled }}
+{{- if or .Values.pstApi.enabled .Values.cucumberGen.enabled .Values.umlPitApi.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

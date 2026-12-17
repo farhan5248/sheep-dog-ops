@@ -1,16 +1,16 @@
-{{- if .Values.pitApi.enabled }}
+{{- if .Values.umlPitApi.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: sheep-dog-pit-api-svc-pvc
+  name: sheep-dog-uml-pit-api-svc-pvc
   labels:
     app: sheep-dog
-    component: sheep-dog-pit-api-svc
+    component: sheep-dog-uml-pit-api-svc
 spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: {{ .Values.pvcStorageClass | quote }}
   resources:
     requests:
-      storage: {{ .Values.pitApi.pvcSize | quote }}
+      storage: {{ .Values.umlPitApi.pvcSize | quote }}
 {{- end }}

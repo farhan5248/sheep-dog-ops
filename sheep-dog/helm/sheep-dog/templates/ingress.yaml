@@ -56,26 +56,26 @@ spec:
                 port:
                   number: 80
           {{- end }}
-          {{- if .Values.pitApi.enabled }}
-          - path: /pitxtxmodel
+          {{- if .Values.umlPitApi.enabled }}
+          - path: /umlpitmodel
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pit-api-svc
+                name: sheep-dog-uml-pit-api-svc
                 port:
                   number: 80
-          - path: /pitxtx
+          - path: /umlpit
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pit-api-svc
+                name: sheep-dog-uml-pit-api-svc
                 port:
                   number: 80
-          - path: /sheep-dog-pit-api-svc/actuator
+          - path: /sheep-dog-uml-pit-api-svc/actuator
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pit-api-svc
+                name: sheep-dog-uml-pit-api-svc
                 port:
                   number: 80
           {{- end }}

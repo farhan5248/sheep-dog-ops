@@ -16,8 +16,8 @@ images:
     repository: nexus-docker.sheepdog.io/sheep-dog-cucumber-gen-svc
     tag: "1.72"
     pullPolicy: Always
-  pitApi:
-    repository: nexus-docker.sheepdog.io/sheep-dog-pit-api-svc
+  umlPitApi:
+    repository: nexus-docker.sheepdog.io/sheep-dog-uml-pit-api-svc
     tag: "1.61"
     pullPolicy: Always
   mcp:
@@ -41,11 +41,11 @@ pvcStorageClass: standard
 # sandbox node). Defaults are all-on so existing deploys are unchanged.
 #
 # Dependency closure — enabling a service requires its deps to be enabled too:
-#   pitApi / pstApi  -> (amq + repo, both derived below)
+#   umlPitApi / pstApi  -> (amq + repo, both derived below)
 #   cucumberGen               -> pstApi (+ amq + repo)
 #   mcp                       -> pstApi + cucumberGen (+ amq; mcp needs no repo)
 # amq and the shared repo PVC are NOT toggled directly: they render iff any of
-# pstApi/cucumberGen/pitApi is enabled.
+# pstApi/cucumberGen/umlPitApi is enabled.
 
 # PVC sizes + enable flag per component
 pstApi:
@@ -54,12 +54,12 @@ pstApi:
 cucumberGen:
   enabled: true
   pvcSize: 1Gi
-pitApi:
+umlPitApi:
   enabled: true
   pvcSize: 1Gi
 mcp:
   enabled: true
-# Repo volume mounted at /repo by pst-api-svc, pit-api-svc and
+# Repo volume mounted at /repo by pst-api-svc, uml-pit-api-svc and
 # cucumber-gen-svc, each under its own per-service subtree
 # (/repo/<service>/) so a per-tag clear can never wipe another service's
 # files (#602). UML model transfer between pst-api and cucumber-gen is REST

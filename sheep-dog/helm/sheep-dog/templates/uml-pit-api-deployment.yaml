@@ -1,25 +1,25 @@
-{{- if .Values.pitApi.enabled }}
+{{- if .Values.umlPitApi.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sheep-dog-pit-api-svc
+  name: sheep-dog-uml-pit-api-svc
   labels:
     app: sheep-dog
-    component: sheep-dog-pit-api-svc
+    component: sheep-dog-uml-pit-api-svc
 spec:
   selector:
     matchLabels:
-      component: sheep-dog-pit-api-svc
+      component: sheep-dog-uml-pit-api-svc
   template:
     metadata:
       labels:
         app: sheep-dog
-        component: sheep-dog-pit-api-svc
+        component: sheep-dog-uml-pit-api-svc
     spec:
       containers:
-        - name: sheep-dog-pit-api-svc
-          image: "{{ .Values.images.pitApi.repository }}:{{ .Values.images.pitApi.tag }}"
-          imagePullPolicy: {{ .Values.images.pitApi.pullPolicy | quote }}
+        - name: sheep-dog-uml-pit-api-svc
+          image: "{{ .Values.images.umlPitApi.repository }}:{{ .Values.images.umlPitApi.tag }}"
+          imagePullPolicy: {{ .Values.images.umlPitApi.pullPolicy | quote }}
           env:
             - name: JAVA_OPTS
               value: "-Xmx1g -Xms256m"
@@ -28,7 +28,7 @@ spec:
             - name: LOG_PATH
               value: "/logs"
             - name: SHEEPDOG_REPO_BASEDIR
-              value: "/repo/pit-api-svc/"
+              value: "/repo/uml-pit-api-svc/"
             - name: SPRING_ARTEMIS_HOST
               value: sheep-dog-amq
             - name: SPRING_ARTEMIS_PORT
@@ -41,7 +41,7 @@ spec:
             - containerPort: 8080
           livenessProbe:
             httpGet:
-              path: /sheep-dog-pit-api-svc/actuator/health
+              path: /sheep-dog-uml-pit-api-svc/actuator/health
               port: 8080
             initialDelaySeconds: 120
             periodSeconds: 10
@@ -62,7 +62,7 @@ spec:
       volumes:
         - name: logs-volume
           persistentVolumeClaim:
-            claimName: sheep-dog-pit-api-svc-pvc
+            claimName: sheep-dog-uml-pit-api-svc-pvc
         - name: repo-volume
           persistentVolumeClaim:
             claimName: sheep-dog-repo-pvc
