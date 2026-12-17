@@ -15,33 +15,33 @@ spec:
       {{- end }}
       http:
         paths:
-          {{- if .Values.pstApi.enabled }}
+          {{- if .Values.umlPstApi.enabled }}
           # The UML Interaction model written as markdown (sheep-dog-main#633, #643).
-          - path: /pstxtxmodel
+          - path: /umlpstmodel
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pst-api-svc
+                name: sheep-dog-uml-pst-api-svc
                 port:
                   number: 80
-          - path: /pstxtx
+          - path: /umlpst
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pst-api-svc
+                name: sheep-dog-uml-pst-api-svc
                 port:
                   number: 80
-          - path: /sheep-dog-pst-api-svc/actuator
+          - path: /sheep-dog-uml-pst-api-svc/actuator
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-pst-api-svc
+                name: sheep-dog-uml-pst-api-svc
                 port:
                   number: 80
           {{- end }}
           {{- if .Values.cucumberGen.enabled }}
           # Reads and writes the UML Interaction model written as markdown (sheep-dog-main#633, #643).
-          - path: /pstxtxcucumber
+          - path: /umlpstcucumber
             pathType: Prefix
             backend:
               service:

@@ -117,7 +117,7 @@
                          rewrites `    tag:` under each listed block with
                          the resolved property value. -->
                     <imageTagMap>
-                        <sheep-dog-pst-api-svc.version>pstApi</sheep-dog-pst-api-svc.version>
+                        <sheep-dog-pst-api-svc.version>umlPstApi</sheep-dog-pst-api-svc.version>
                         <sheep-dog-cucumber-gen-svc.version>cucumberGen</sheep-dog-cucumber-gen-svc.version>
                         <sheep-dog-uml-pit-api-svc.version>umlPitApi</sheep-dog-uml-pit-api-svc.version>
                         <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>
