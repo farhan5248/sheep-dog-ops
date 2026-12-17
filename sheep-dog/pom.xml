@@ -24,7 +24,7 @@
              these to the latest releases in Nexus on `mvn ...:release`.
              sheep-dog-mgmt then reads the resolved values from project
              properties and writes them into values.yaml via imageTagMap. -->
-        <sheep-dog-pst-api-svc.version>1.68-SNAPSHOT</sheep-dog-pst-api-svc.version>
+        <sheep-dog-uml-pst-api-svc.version>1.68-SNAPSHOT</sheep-dog-uml-pst-api-svc.version>
         <sheep-dog-cucumber-gen-svc.version>1.73-SNAPSHOT</sheep-dog-cucumber-gen-svc.version>
         <sheep-dog-uml-pit-api-svc.version>1.62-SNAPSHOT</sheep-dog-uml-pit-api-svc.version>
         <sheep-dog-mcp-svc.version>1.67-SNAPSHOT</sheep-dog-mcp-svc.version>
@@ -71,8 +71,8 @@
              (packaging=pom, no compile phase). -->
         <dependency>
             <groupId>org.farhan</groupId>
-            <artifactId>sheep-dog-pst-api-svc</artifactId>
-            <version>${sheep-dog-pst-api-svc.version}</version>
+            <artifactId>sheep-dog-uml-pst-api-svc</artifactId>
+            <version>${sheep-dog-uml-pst-api-svc.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -117,7 +117,7 @@
                          rewrites `    tag:` under each listed block with
                          the resolved property value. -->
                     <imageTagMap>
-                        <sheep-dog-pst-api-svc.version>umlPstApi</sheep-dog-pst-api-svc.version>
+                        <sheep-dog-uml-pst-api-svc.version>umlPstApi</sheep-dog-uml-pst-api-svc.version>
                         <sheep-dog-cucumber-gen-svc.version>cucumberGen</sheep-dog-cucumber-gen-svc.version>
                         <sheep-dog-uml-pit-api-svc.version>umlPitApi</sheep-dog-uml-pit-api-svc.version>
                         <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>
