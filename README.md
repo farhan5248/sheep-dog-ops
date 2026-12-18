@@ -42,14 +42,15 @@ The `.github/workflows/` directory contains reusable workflows called by the oth
 
 | Workflow | Purpose |
 |----------|---------|
-| snapshot-maven.yml | Deploy Maven snapshot artifacts to GitHub Packages |
-| snapshot-docker.yml | Build and push Docker snapshot images |
-| snapshot-gradle.yml | Deploy Gradle snapshot artifacts |
-| release-maven.yml | Run Maven release plugin to tag and publish a release |
-| release-gradle.yml | Run Gradle release to tag and publish a release |
+| snapshot-maven.yml | Deploy Maven snapshot artifacts to Nexus (`mvn deploy`, namespace `int`) |
+| release-maven.yml | Run `sheep-dog-mgmt-maven-plugin:release` to tag and publish a release to Nexus |
 | merge.yml | Merge automation between branches |
-| deploy.yml | Deploy services to Kubernetes |
+| setup-namespace.yml / teardown-namespace.yml | Create or remove a Kubernetes namespace for the stack |
+| smoke-test.yml | Run the smoke tests against a deployed host |
+| setup-cluster.yml / teardown-cluster.yml | Create or remove the EKS cluster |
+
+`deploy-to-eks.yml` (the full EKS lifecycle) and the repo's own `sheep-dog-ops-snapshot.yml` / `sheep-dog-ops-release.yml` are run directly, not called.
 
 ## Build Command
 
-Run `scripts/install.bat` in the `sheep-dog-mgmt-maven-plugin` directory.
+Run `scripts/install.sh` in the `sheep-dog-mgmt-maven-plugin` directory.

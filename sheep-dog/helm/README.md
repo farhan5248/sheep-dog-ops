@@ -1,8 +1,6 @@
 # sheep-dog Helm chart
 
-Umbrella Helm chart for the entire `sheep-dog` stack: shared infra (amq, ingress, shared repo PVC) plus all microservices (pst-api, cucumber-gen, mcp).
-
-Replaces the kustomize layout at `sheep-dog-ops/sheep-dog/kubernetes/` and the per-service `sheep-dog-svc/*/kubernetes/` directories. Those are kept as a reference for a few weeks and will be deleted later.
+Umbrella Helm chart for the entire `sheep-dog` stack: shared infra (amq, ingress, shared repo PVC) plus all microservices (uml-pit-api, uml-pst-api, cucumber-gen, mcp).
 
 ## Layout
 
@@ -14,8 +12,9 @@ helm/
     templates/
       amq-*.yaml        # ActiveMQ Artemis (deployment, service)
       ingress.yaml      # single ingress routing all service paths
-      repo-pvc.yaml     # shared FS-backed repo, mounted by both API and gen svcs at /repo
-      pst-api-*.yaml
+      repo-pvc.yaml     # shared FS-backed repo, mounted by the uml-pit-api, uml-pst-api and cucumber-gen svcs at /repo
+      uml-pit-api-*.yaml
+      uml-pst-api-*.yaml
       cucumber-gen-*.yaml
       mcp-*.yaml
   helm-values/          # per-environment overrides (mimics old kustomize overlays/)
@@ -51,7 +50,8 @@ helm upgrade --install sheep-dog ./sheep-dog -n dev \
 
 The available override keys are:
 - `images.amq.tag`
-- `images.pstApi.tag`
+- `images.umlPitApi.tag`
+- `images.umlPstApi.tag`
 - `images.cucumberGen.tag`
 - `images.mcp.tag`
 
