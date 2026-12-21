@@ -17,21 +17,12 @@ on:
         description: 'Project'
         required: true
         type: choice
+        # A manual run checks out sheep-dog-ops, so only its own projects
+        # can be released here. Other repos release through their own
+        # release workflows, which call this one (#648).
         options:
-          - darmok-maven-plugin
-          - sheep-dog-uml-pst-api
-          - sheep-dog-uml-pst-api-svc
-          - sheep-dog-cucumber-gen
-          - sheep-dog-cucumber-gen-svc
-          - sheep-dog-mcp-svc
-          - sheep-dog-svc-maven-plugin
-          - sheep-dog-grammar
           - sheep-dog-mgmt-maven-plugin
           - sheep-dog
-          - sheepdogtestmark.parent
-          - sheepdogcucumber.parent
-          - sheepdogumlmark.parent
-          - sheep-dog-vscode-plugin
       preparation_goals:
         description: 'Goals passed to the inner mvn deploy invocation. Comma-separated.'
         required: false
