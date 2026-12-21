@@ -1,16 +1,16 @@
-{{- if .Values.umlPstApi.enabled }}
+{{- if .Values.umlmarkApi.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: sheep-dog-uml-pst-api-svc-pvc
+  name: sheep-dog-umlmark-api-svc-pvc
   labels:
     app: sheep-dog
-    component: sheep-dog-uml-pst-api-svc
+    component: sheep-dog-umlmark-api-svc
 spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: {{ .Values.pvcStorageClass | quote }}
   resources:
     requests:
-      storage: {{ .Values.umlPstApi.pvcSize | quote }}
+      storage: {{ .Values.umlmarkApi.pvcSize | quote }}
 {{- end }}

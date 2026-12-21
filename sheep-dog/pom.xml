@@ -26,7 +26,6 @@
              properties and writes them into values.yaml via imageTagMap. -->
         <sheep-dog-uml-pst-api-svc.version>1.74-SNAPSHOT</sheep-dog-uml-pst-api-svc.version>
         <sheep-dog-cucumber-gen-svc.version>1.79-SNAPSHOT</sheep-dog-cucumber-gen-svc.version>
-        <sheep-dog-uml-pit-api-svc.version>1.67-SNAPSHOT</sheep-dog-uml-pit-api-svc.version>
         <sheep-dog-mcp-svc.version>1.73-SNAPSHOT</sheep-dog-mcp-svc.version>
     </properties>
 
@@ -83,12 +82,6 @@
         </dependency>
         <dependency>
             <groupId>org.farhan</groupId>
-            <artifactId>sheep-dog-uml-pit-api-svc</artifactId>
-            <version>${sheep-dog-uml-pit-api-svc.version}</version>
-            <type>pom</type>
-        </dependency>
-        <dependency>
-            <groupId>org.farhan</groupId>
             <artifactId>sheep-dog-mcp-svc</artifactId>
             <version>${sheep-dog-mcp-svc.version}</version>
             <type>pom</type>
@@ -117,9 +110,8 @@
                          rewrites `    tag:` under each listed block with
                          the resolved property value. -->
                     <imageTagMap>
-                        <sheep-dog-uml-pst-api-svc.version>umlPstApi</sheep-dog-uml-pst-api-svc.version>
+                        <sheep-dog-uml-pst-api-svc.version>umlmarkApi</sheep-dog-uml-pst-api-svc.version>
                         <sheep-dog-cucumber-gen-svc.version>cucumberGen</sheep-dog-cucumber-gen-svc.version>
-                        <sheep-dog-uml-pit-api-svc.version>umlPitApi</sheep-dog-uml-pit-api-svc.version>
                         <sheep-dog-mcp-svc.version>mcp</sheep-dog-mcp-svc.version>
                     </imageTagMap>
                     <valuesYamlPath>helm/sheep-dog/values.yaml</valuesYamlPath>

@@ -8,17 +8,13 @@ images:
     repository: apache/activemq-artemis
     tag: "2.41.0"
     pullPolicy: IfNotPresent
-  umlPstApi:
-    repository: nexus-docker.sheepdog.io/sheep-dog-uml-pst-api-svc
+  umlmarkApi:
+    repository: nexus-docker.sheepdog.io/sheep-dog-umlmark-api-svc
     tag: "1.73"
     pullPolicy: Always
   cucumberGen:
     repository: nexus-docker.sheepdog.io/sheep-dog-cucumber-gen-svc
     tag: "1.78"
-    pullPolicy: Always
-  umlPitApi:
-    repository: nexus-docker.sheepdog.io/sheep-dog-uml-pit-api-svc
-    tag: "1.66"
     pullPolicy: Always
   mcp:
     repository: nexus-docker.sheepdog.io/sheep-dog-mcp-svc
@@ -32,7 +28,7 @@ images:
 ingress:
   host: ""
 
-# PVC storage class applied to all PVCs (uml-pst-api logs, cucumber-gen logs,
+# PVC storage class applied to all PVCs (umlmark-api logs, cucumber-gen logs,
 # shared repo). "standard" for minikube, "gp2" for AWS EKS.
 pvcStorageClass: standard
 
@@ -41,28 +37,26 @@ pvcStorageClass: standard
 # sandbox node). Defaults are all-on so existing deploys are unchanged.
 #
 # Dependency closure — enabling a service requires its deps to be enabled too:
-#   umlPitApi / umlPstApi  -> (amq + repo, both derived below)
-#   cucumberGen               -> umlPstApi (+ amq + repo)
-#   mcp                       -> umlPstApi + cucumberGen (+ amq; mcp needs no repo)
-# amq and the shared repo PVC are NOT toggled directly: they render iff any of
-# umlPstApi/cucumberGen/umlPitApi is enabled.
+#   umlmarkApi                -> (amq + repo, both derived below)
+#   cucumberGen               -> umlmarkApi (+ amq + repo)
+#   mcp                       -> umlmarkApi + cucumberGen (+ amq; mcp needs no repo)
+# amq and the shared repo PVC are NOT toggled directly: they render iff
+# umlmarkApi or cucumberGen is enabled.
 
 # PVC sizes + enable flag per component
-umlPstApi:
+umlmarkApi:
   enabled: true
   pvcSize: 1Gi
 cucumberGen:
   enabled: true
   pvcSize: 1Gi
-umlPitApi:
-  enabled: true
-  pvcSize: 1Gi
 mcp:
   enabled: true
-# Repo volume mounted at /repo by uml-pst-api-svc, uml-pit-api-svc and
-# cucumber-gen-svc, each under its own per-service subtree
-# (/repo/<service>/) so a per-tag clear can never wipe another service's
-# files (#602). UML model transfer between uml-pst-api and cucumber-gen is REST
+# Repo volume mounted at /repo by umlmark-api-svc and cucumber-gen-svc, each
+# under its own per-service subtree (/repo/<service>/) so a per-tag clear can
+# never wipe another service's files (#602). umlmark-api-svc keeps both UML
+# models of a tag in its subtree (sheep-dog-main#647). UML model transfer between
+# umlmark-api and cucumber-gen is REST
 # now (#199/#577); the PVC no longer bridges a cross-service dependency.
 # RWO works on single-node minikube because the pods land on the same node;
 # multi-node will need RWX.

@@ -26,7 +26,7 @@ spec:
             - name: LOG_PATH
               value: "/logs"
             - name: SHEEPDOG_TESTMARK_HOST
-              value: sheep-dog-uml-pst-api-svc
+              value: sheep-dog-umlmark-api-svc
             - name: SHEEPDOG_TESTMARK_PORT
               value: "80"
             - name: SHEEPDOG_CUCUMBER_HOST

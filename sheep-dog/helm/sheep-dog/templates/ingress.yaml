@@ -15,27 +15,41 @@ spec:
       {{- end }}
       http:
         paths:
-          {{- if .Values.umlPstApi.enabled }}
-          # The UML Interaction model written as markdown (sheep-dog-main#633, #643).
+          {{- if .Values.umlmarkApi.enabled }}
+          # The UML Interaction and State Machine models, written as markdown (sheep-dog-main#633, #643, #647).
           - path: /umlpstmodel
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-pst-api-svc
+                name: sheep-dog-umlmark-api-svc
                 port:
                   number: 80
           - path: /umlpst
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-pst-api-svc
+                name: sheep-dog-umlmark-api-svc
                 port:
                   number: 80
-          - path: /sheep-dog-uml-pst-api-svc/actuator
+          - path: /umlpitmodel
             pathType: Prefix
             backend:
               service:
-                name: sheep-dog-uml-pst-api-svc
+                name: sheep-dog-umlmark-api-svc
+                port:
+                  number: 80
+          - path: /umlpit
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-umlmark-api-svc
+                port:
+                  number: 80
+          - path: /sheep-dog-umlmark-api-svc/actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: sheep-dog-umlmark-api-svc
                 port:
                   number: 80
           {{- end }}
@@ -53,29 +67,6 @@ spec:
             backend:
               service:
                 name: sheep-dog-cucumber-gen-svc
-                port:
-                  number: 80
-          {{- end }}
-          {{- if .Values.umlPitApi.enabled }}
-          - path: /umlpitmodel
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-uml-pit-api-svc
-                port:
-                  number: 80
-          - path: /umlpit
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-uml-pit-api-svc
-                port:
-                  number: 80
-          - path: /sheep-dog-uml-pit-api-svc/actuator
-            pathType: Prefix
-            backend:
-              service:
-                name: sheep-dog-uml-pit-api-svc
                 port:
                   number: 80
           {{- end }}

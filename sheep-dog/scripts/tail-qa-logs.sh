@@ -15,18 +15,18 @@
 # Usage:
 #   ./tail-qa-logs.sh <service> [env] [tail-args...]
 #
-# Service is one of: uml-pst-api, cucumber-gen, mcp
+# Service is one of: umlmark-api, cucumber-gen, mcp
 # env defaults to qa. Extra args are passed through to tail (default: -f -n 100).
 #
 # Examples:
-#   ./tail-qa-logs.sh uml-pst-api                  # qa, follow last 100
+#   ./tail-qa-logs.sh umlmark-api                  # qa, follow last 100
 #   ./tail-qa-logs.sh cucumber-gen qa -n 500
 #   ./tail-qa-logs.sh mcp dev -f -n 50
 
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-    echo "Usage: $0 <uml-pst-api|cucumber-gen|mcp> [env] [tail-args...]" >&2
+    echo "Usage: $0 <umlmark-api|cucumber-gen|mcp> [env] [tail-args...]" >&2
     exit 1
 fi
 
@@ -48,11 +48,11 @@ case "$ENV_NAME" in
 esac
 
 case "$svc" in
-    uml-pst-api)      deployment="sheep-dog-uml-pst-api-svc";       log="sheep-dog-uml-pst-api-svc.log" ;;
+    umlmark-api)  deployment="sheep-dog-umlmark-api-svc";   log="sheep-dog-umlmark-api-svc.log" ;;
     cucumber-gen) deployment="sheep-dog-cucumber-gen-svc";  log="sheep-dog-cucumber-gen-svc.log" ;;
     mcp)          deployment="sheep-dog-mcp-svc";           log="sheep-dog-mcp-svc.log" ;;
     *)
-        echo "Unknown service: $svc (expected uml-pst-api, cucumber-gen, or mcp)" >&2
+        echo "Unknown service: $svc (expected umlmark-api, cucumber-gen, or mcp)" >&2
         exit 1
         ;;
 esac

@@ -1,0 +1,17 @@
+{{- if .Values.umlmarkApi.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: sheep-dog-umlmark-api-svc
+  labels:
+    app: sheep-dog
+    component: sheep-dog-umlmark-api-svc
+spec:
+  selector:
+    component: sheep-dog-umlmark-api-svc
+  ports:
+    - name: sheep-dog-umlmark-api-svc
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+{{- end }}
