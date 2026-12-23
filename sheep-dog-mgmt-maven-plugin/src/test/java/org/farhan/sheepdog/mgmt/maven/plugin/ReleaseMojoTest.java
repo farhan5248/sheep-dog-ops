@@ -1,4 +1,4 @@
-package org.farhan.mbt.maven;
+package org.farhan.sheepdog.mgmt.maven.plugin;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

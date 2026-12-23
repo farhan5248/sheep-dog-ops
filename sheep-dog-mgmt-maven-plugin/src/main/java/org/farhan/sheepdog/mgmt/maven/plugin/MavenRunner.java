@@ -1,20 +1,20 @@
-package org.farhan.mbt.maven;
+package org.farhan.sheepdog.mgmt.maven.plugin;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.maven.plugin.logging.Log;
 
-public class GitRunner extends ProcessRunner {
+public class MavenRunner extends ProcessRunner {
 
-	public GitRunner(Log log) {
+	public MavenRunner(Log log) {
 		super(log);
 	}
 
 	@Override
 	protected List<String> buildCommand(String... args) {
 		List<String> command = new ArrayList<>();
-		command.add("git");
+		command.add(isWindows() ? "mvn.cmd" : "mvn");
 		for (String arg : args) {
 			command.add(arg);
 		}

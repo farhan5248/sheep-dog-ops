@@ -1,4 +1,4 @@
-package org.farhan.mbt.maven;
+package org.farhan.sheepdog.mgmt.maven.plugin;
 
 import java.io.BufferedReader;
 import java.io.File;
