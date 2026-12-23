@@ -10,15 +10,15 @@ images:
     pullPolicy: IfNotPresent
   umlmarkApi:
     repository: nexus-docker.sheepdog.io/sheep-dog-umlmark-api-svc
-    tag: "1.74"
+    tag: "1.75"
     pullPolicy: Always
   cucumberGen:
     repository: nexus-docker.sheepdog.io/sheep-dog-cucumber-gen-svc
-    tag: "1.79"
+    tag: "1.80"
     pullPolicy: Always
   mcp:
     repository: nexus-docker.sheepdog.io/sheep-dog-mcp-svc
-    tag: "1.73"
+    tag: "1.74"
     pullPolicy: Always
 
 # Ingress host for the sheep-dog ingress.
