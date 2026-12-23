@@ -115,6 +115,7 @@ public class ReleaseMojo extends AbstractMojo {
 			updateVersion(project.getBasedir(), "Bundle-Version: ", cv + ".qualifier", cv + "", "MANIFEST.MF");
 			updateVersion(project.getBasedir(), "version=\"", cv + ".qualifier\"", cv + "\"", "feature.xml");
 			updateVersion(project.getBasedir(), "\"version\": \"", cv + "-SNAPSHOT\"", cv + "\"", "package.json");
+			updateVersion(project.getBasedir(), "\"version\": \"", cv + "-SNAPSHOT\"", cv + "\"", "package-lock.json");
 			// Helm chart version + appVersion. Two calls because the two
 			// lines differ in quoting (version: is unquoted, appVersion: "..."
 			// is quoted per Helm convention).
@@ -152,6 +153,7 @@ public class ReleaseMojo extends AbstractMojo {
 			updateVersion(project.getBasedir(), "Bundle-Version: ", cv + "", nv + ".qualifier", "MANIFEST.MF");
 			updateVersion(project.getBasedir(), "version=\"", cv + "\"", nv + ".qualifier\"", "feature.xml");
 			updateVersion(project.getBasedir(), "\"version\": \"", cv + "\"", nv + "-SNAPSHOT\"", "package.json");
+			updateVersion(project.getBasedir(), "\"version\": \"", cv + "\"", nv + "-SNAPSHOT\"", "package-lock.json");
 			updateVersion(project.getBasedir(), "version: ", cv, nv + "-SNAPSHOT", "Chart.yaml");
 			updateVersion(project.getBasedir(), "appVersion: \"", cv + "\"", nv + "-SNAPSHOT\"", "Chart.yaml");
 			// values.yaml image tags are NOT reverted on the post-release
@@ -461,16 +463,32 @@ public class ReleaseMojo extends AbstractMojo {
 			// top-level project <version> without touching plugin self-references
 			// in <build><plugins>, which otherwise match the same literal.
 			if (fileName.equals("pom.xml")) {
-				int idx = content.indexOf(currentVersionSearchTerm);
-				if (idx >= 0) {
-					content = content.substring(0, idx) + nextVersionSearchTerm
-							+ content.substring(idx + currentVersionSearchTerm.length());
-				}
+				content = replaceFirst(content, currentVersionSearchTerm, nextVersionSearchTerm, 1);
+			} else if (fileName.equals("package-lock.json")) {
+				// The project's own version is the lockfile's top-level "version"
+				// and the root packages[""] entry's, the first two occurrences
+				// (lockfileVersion 2+). A dependency further down can have the same
+				// version string, so it's left alone (issue 654).
+				content = replaceFirst(content, currentVersionSearchTerm, nextVersionSearchTerm, 2);
 			} else {
 				content = content.replace(currentVersionSearchTerm, nextVersionSearchTerm);
 			}
 			writeFile(f, content);
 		}
+	}
+
+	// Replaces the first count occurrences of target, left to right.
+	private static String replaceFirst(String content, String target, String replacement, int count) {
+		int from = 0;
+		for (int i = 0; i < count; i++) {
+			int idx = content.indexOf(target, from);
+			if (idx < 0) {
+				break;
+			}
+			content = content.substring(0, idx) + replacement + content.substring(idx + target.length());
+			from = idx + replacement.length();
+		}
+		return content;
 	}
 
 	protected ArrayList<File> recursivelyListFiles(File aDir, String extension) {

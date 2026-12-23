@@ -81,4 +81,37 @@ class ReleaseMojoTest {
 		assertEquals("1.5", versions.get("sheep-dog-pit-api-svc.version"));
 		assertEquals("1.31", versions.get("sheep-dog-mcp-svc.version"));
 	}
+
+	// #654: the release bumps the lockfile's own version (top level and the root
+	// packages[""] entry) in both steps, so it stays in step with package.json,
+	// and leaves a dependency that has the same version alone.
+	@Test
+	void updateVersionBumpsOnlyTheLockfileRootVersion(@TempDir File dir) throws Exception {
+		File lock = new File(dir, "package-lock.json");
+		Files.write(lock.toPath(), lockfile("1.2-SNAPSHOT", "1.2").getBytes(StandardCharsets.UTF_8));
+
+		mojo.updateVersion(dir, "\"version\": \"", "1.2-SNAPSHOT\"", "1.2\"", "package-lock.json");
+		assertEquals(lockfile("1.2", "1.2"), new String(Files.readAllBytes(lock.toPath()), StandardCharsets.UTF_8));
+
+		mojo.updateVersion(dir, "\"version\": \"", "1.2\"", "1.3-SNAPSHOT\"", "package-lock.json");
+		assertEquals(lockfile("1.3-SNAPSHOT", "1.2"),
+				new String(Files.readAllBytes(lock.toPath()), StandardCharsets.UTF_8));
+	}
+
+	private static String lockfile(String version, String dependencyVersion) {
+		return "{\n"
+				+ "    \"name\": \"xtext-testmark-plugin\",\n"
+				+ "    \"version\": \"" + version + "\",\n"
+				+ "    \"lockfileVersion\": 3,\n"
+				+ "    \"packages\": {\n"
+				+ "        \"\": {\n"
+				+ "            \"name\": \"xtext-testmark-plugin\",\n"
+				+ "            \"version\": \"" + version + "\"\n"
+				+ "        },\n"
+				+ "        \"node_modules/semver\": {\n"
+				+ "            \"version\": \"" + dependencyVersion + "\"\n"
+				+ "        }\n"
+				+ "    }\n"
+				+ "}\n";
+	}
 }
