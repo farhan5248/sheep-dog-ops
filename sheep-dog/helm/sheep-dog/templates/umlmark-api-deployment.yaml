@@ -41,7 +41,7 @@ spec:
             - containerPort: 8080
           readinessProbe:
             httpGet:
-              path: /sheep-dog-umlmark-api-svc/actuator/health
+              path: /sheep-dog-umlmark-api-svc/actuator/health/readiness
               port: 8080
             initialDelaySeconds: 10
             periodSeconds: 5
@@ -49,7 +49,7 @@ spec:
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /sheep-dog-umlmark-api-svc/actuator/health
+              path: /sheep-dog-umlmark-api-svc/actuator/health/liveness
               port: 8080
             initialDelaySeconds: 120
             periodSeconds: 10
