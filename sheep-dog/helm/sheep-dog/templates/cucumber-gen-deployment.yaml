@@ -43,6 +43,14 @@ spec:
               value: "80"
           ports:
             - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /sheep-dog-cucumber-gen-svc/actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /sheep-dog-cucumber-gen-svc/actuator/health
