@@ -8,7 +8,7 @@
 # nexus.sheepdog.io / nexus-docker.sheepdog.io.
 #
 # Usage:
-#   sudo JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64 ./import-rootCA.sh
+#   sudo JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./import-rootCA.sh
 
 set -euo pipefail
 
@@ -36,7 +36,9 @@ if command -v certutil >/dev/null 2>&1; then
         NSS_DB="$USER_HOME/.pki/nssdb"
         if [[ -d "$NSS_DB" ]]; then
             echo "=== 2. Import into NSS at $NSS_DB ==="
-            certutil -A -d "sql:$NSS_DB" -t "C,," -n "mkcert-sheepdog" -i "$CA_FILE" || true
+            # Delete first: a new CA under an existing nickname isn't replaced (#521).
+            certutil -D -d "sql:$NSS_DB" -n "mkcert-sheepdog" 2>/dev/null || true
+            certutil -A -d "sql:$NSS_DB" -t "C,," -n "mkcert-sheepdog" -i "$CA_FILE"
         fi
     fi
 else
@@ -44,20 +46,31 @@ else
 fi
 
 echo "=== 3. Import into Docker daemon cert dir ==="
-DOCKER_CERT_DIR="/etc/docker/certs.d/nexus-docker.sheepdog.io"
-mkdir -p "$DOCKER_CERT_DIR"
-install -m 644 "$CA_FILE" "$DOCKER_CERT_DIR/ca.crt"
-echo "Installed to $DOCKER_CERT_DIR/ca.crt"
-echo "NOTE: restart Docker if it was already running (sudo systemctl restart docker)"
+DOCKER_CERT_DIRS=(/etc/docker/certs.d/nexus-docker.sheepdog.io)
+# Snap Docker sees its own directory as /etc/docker, not the host's (#521).
+if [[ -d /var/snap/docker/current ]]; then
+    DOCKER_CERT_DIRS+=(/var/snap/docker/current/etc/docker/certs.d/nexus-docker.sheepdog.io)
+fi
+for DOCKER_CERT_DIR in "${DOCKER_CERT_DIRS[@]}"; do
+    mkdir -p "$DOCKER_CERT_DIR"
+    install -m 644 "$CA_FILE" "$DOCKER_CERT_DIR/ca.crt"
+    echo "Installed to $DOCKER_CERT_DIR/ca.crt"
+done
+echo "NOTE: no Docker restart needed, it reads these directories on each connection"
 
 if [[ -n "${JAVA_HOME:-}" && -f "$JAVA_HOME/lib/security/cacerts" ]]; then
     echo "=== 4. Import into Java cacerts at $JAVA_HOME/lib/security/cacerts ==="
-    # Default cacerts password is "changeit". Tolerate "already exists".
+    # Default cacerts password is "changeit". Delete first: keytool refuses to
+    # import over an existing alias, which would leave the old CA trusted (#521).
+    "$JAVA_HOME/bin/keytool" -delete \
+        -alias mkcert-sheepdog \
+        -keystore "$JAVA_HOME/lib/security/cacerts" \
+        -storepass changeit >/dev/null 2>&1 || true
     "$JAVA_HOME/bin/keytool" -importcert -noprompt -trustcacerts \
         -alias mkcert-sheepdog \
         -file "$CA_FILE" \
         -keystore "$JAVA_HOME/lib/security/cacerts" \
-        -storepass changeit || true
+        -storepass changeit
 else
     echo "WARNING: JAVA_HOME not set or cacerts missing -- skipping Java import."
     echo "         Set JAVA_HOME and re-run before Maven deploys to nexus over HTTPS."
