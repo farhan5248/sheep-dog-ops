@@ -14,7 +14,7 @@ Parameters:
 
   KubernetesVersion:
     Type: String
-    Default: "1.30"
+    Default: "1.35"
     Description: The Kubernetes version to use for the EKS cluster
 
 Resources:
@@ -182,7 +182,7 @@ Resources:
         - !Ref PublicSubnet2
       InstanceTypes:
         - t3.large
-      AmiType: AL2_x86_64
+      AmiType: AL2023_x86_64_STANDARD
 
 Outputs:
   ClusterName:

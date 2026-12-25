@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Tear down the AWS EKS cluster for a sheep-dog namespace: delete
 # ingress-nginx (releases the NLB), wait for LBs to drain, delete the EBS
-# CSI IAM role, OIDC provider, and CloudFormation stack.
+# CSI IAM role, OIDC provider, CloudFormation stack, and the EBS volumes the
+# cluster's PVCs created. The volumes' data is lost, databases included.
 #
 # Usage: eks/teardown-cluster.sh <namespace>
 # Required env:
@@ -69,7 +70,7 @@ if [[ -n "$CLUSTER_NAME" ]]; then
 fi
 
 echo "Deleting EBS CSI driver IAM role and policy..."
-ROLE_NAME=EBSCSIDriverRole
+ROLE_NAME="EBSCSIDriverRole-${NAMESPACE}"
 aws iam detach-role-policy --role-name "$ROLE_NAME" --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy \
     || echo "Policy may already be detached, continuing..."
 aws iam delete-role --role-name "$ROLE_NAME" \
@@ -90,5 +91,28 @@ echo "Deleting CloudFormation stack..."
 aws cloudformation delete-stack --stack-name "$STACK_NAME" --region "$REGION"
 echo "Waiting for stack deletion to complete..."
 aws cloudformation wait stack-delete-complete --stack-name "$STACK_NAME" --region "$REGION"
+
+# PVC volumes aren't part of the stack. The EBS CSI driver deletes them
+# asynchronously, so any still pending when the cluster goes away are orphaned.
+# Runs after stack deletion so the nodes are gone and the volumes detached.
+# The name is derived (it matches eks.yml) rather than read from the stack, so
+# that a rerun still finds the volumes after the stack is gone.
+VOLUME_CLUSTER="${STACK_NAME}-Cluster"
+echo "Deleting leftover EBS volumes of $VOLUME_CLUSTER..."
+VOLUME_IDS=$(aws ec2 describe-volumes \
+    --filters "Name=tag:kubernetes.io/cluster/${VOLUME_CLUSTER},Values=owned" \
+              "Name=status,Values=creating,available,in-use,error" \
+    --query "Volumes[].VolumeId" \
+    --output text \
+    --region "$REGION")
+VOLUMES_FAILED=0
+for VOLUME_ID in $VOLUME_IDS; do
+    echo "Deleting volume $VOLUME_ID..."
+    aws ec2 delete-volume --volume-id "$VOLUME_ID" --region "$REGION" || VOLUMES_FAILED=1
+done
+if [[ "$VOLUMES_FAILED" == "1" ]]; then
+    echo "ERROR: Some EBS volumes could not be deleted; rerun this script to retry."
+    exit 1
+fi
 
 echo "Cluster teardown completed."

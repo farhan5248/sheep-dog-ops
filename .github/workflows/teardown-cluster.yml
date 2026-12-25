@@ -43,5 +43,5 @@ jobs:
       # provider cleanup, and CloudFormation stack delete are all delegated
       # to the distribution-agnostic script so local Linux runs and CI
       # share the same code path.
-      - name: Run eks/teardown-cluster.sh
-        run: bash eks/teardown-cluster.sh "${{ inputs.namespace }}"
+      - name: Run infra/eks/teardown-cluster.sh
+        run: bash infra/eks/teardown-cluster.sh "${{ inputs.namespace }}"

@@ -70,32 +70,59 @@ aws iam create-open-id-connect-provider \
 echo "Rendering trust policy with OIDC provider ID and account ID..."
 mkdir -p "$SCRIPT_DIR/target"
 sed "s/OIDC_PROVIDER_ID/$OIDC_PROVIDER_ID/g; s/ACCOUNT_ID/$ACCOUNT_ID/g" \
-    "$SCRIPT_DIR/oidc-policy.json" > "$SCRIPT_DIR/target/oidc-policy.json"
+    "$SCRIPT_DIR/oidc-policy.json" > "$SCRIPT_DIR/target/oidc-policy-${NAMESPACE}.json"
 
-echo "Creating IAM role for EBS CSI driver..."
-aws iam create-role \
-    --role-name EBSCSIDriverRole \
-    --assume-role-policy-document "file://$SCRIPT_DIR/target/oidc-policy.json" \
-    || echo "Role may already exist, continuing..."
+# One role per cluster: the trust policy names this cluster's OIDC provider, so
+# a role shared between clusters only works for the first one (sheep-dog-main#230).
+ROLE_NAME="EBSCSIDriverRole-${NAMESPACE}"
+ROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/${ROLE_NAME}"
+if aws iam get-role --role-name "$ROLE_NAME" >/dev/null 2>&1; then
+    # A recreated cluster gets a new OIDC provider, so refresh the trust policy.
+    echo "Updating trust policy of IAM role $ROLE_NAME..."
+    aws iam update-assume-role-policy \
+        --role-name "$ROLE_NAME" \
+        --policy-document "file://$SCRIPT_DIR/target/oidc-policy-${NAMESPACE}.json"
+else
+    echo "Creating IAM role $ROLE_NAME for EBS CSI driver..."
+    aws iam create-role \
+        --role-name "$ROLE_NAME" \
+        --assume-role-policy-document "file://$SCRIPT_DIR/target/oidc-policy-${NAMESPACE}.json"
+fi
 
 echo "Attaching AmazonEBSCSIDriverPolicy to the role..."
 aws iam attach-role-policy \
-    --role-name EBSCSIDriverRole \
-    --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy \
-    || echo "Policy may already be attached, continuing..."
+    --role-name "$ROLE_NAME" \
+    --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy
 
-echo "Creating EBS CSI driver add-on in EKS..."
-aws eks create-addon \
-    --cluster-name "$CLUSTER_NAME" \
-    --addon-name aws-ebs-csi-driver \
-    --service-account-role-arn "arn:aws:iam::${ACCOUNT_ID}:role/EBSCSIDriverRole" \
-    --addon-version v1.57.1-eksbuild.1 \
-    --resolve-conflicts OVERWRITE \
-    || echo "Addon may already exist, continuing..."
+echo "Updating kubeconfig..."
+aws eks update-kubeconfig --name "$CLUSTER_NAME" --region "$REGION"
 
-echo "Waiting for EBS CSI driver add-on to become active (up to 60s)..."
-for i in $(seq 1 12); do
-    STATUS=$(aws eks describe-addon --cluster-name "$CLUSTER_NAME" --addon-name aws-ebs-csi-driver --query "addon.status" --output text)
+ADDON_ROLE_ARN=$(aws eks describe-addon --cluster-name "$CLUSTER_NAME" --addon-name aws-ebs-csi-driver \
+    --region "$REGION" --query "addon.serviceAccountRoleArn" --output text 2>/dev/null || true)
+if [[ -z "$ADDON_ROLE_ARN" ]]; then
+    echo "Creating EBS CSI driver add-on in EKS..."
+    aws eks create-addon \
+        --cluster-name "$CLUSTER_NAME" \
+        --addon-name aws-ebs-csi-driver \
+        --service-account-role-arn "$ROLE_ARN" \
+        --addon-version v1.57.1-eksbuild.1 \
+        --resolve-conflicts OVERWRITE \
+        --region "$REGION"
+elif [[ "$ADDON_ROLE_ARN" != "$ROLE_ARN" ]]; then
+    echo "Switching the existing EBS CSI driver add-on to $ROLE_NAME..."
+    aws eks update-addon \
+        --cluster-name "$CLUSTER_NAME" \
+        --addon-name aws-ebs-csi-driver \
+        --service-account-role-arn "$ROLE_ARN" \
+        --resolve-conflicts OVERWRITE \
+        --region "$REGION"
+fi
+
+echo "Waiting for EBS CSI driver add-on to become active (up to 5 minutes)..."
+STATUS=""
+for i in $(seq 1 60); do
+    STATUS=$(aws eks describe-addon --cluster-name "$CLUSTER_NAME" --addon-name aws-ebs-csi-driver \
+        --region "$REGION" --query "addon.status" --output text)
     echo "Current status: $STATUS"
     if [[ "$STATUS" == "ACTIVE" ]]; then
         echo "EBS CSI driver add-on is now active."
@@ -103,9 +130,16 @@ for i in $(seq 1 12); do
     fi
     sleep 5
 done
+if [[ "$STATUS" != "ACTIVE" ]]; then
+    echo "ERROR: EBS CSI driver add-on is not active (status $STATUS)."
+    exit 1
+fi
 
-echo "Updating kubeconfig..."
-aws eks update-kubeconfig --name "$CLUSTER_NAME" --region "$REGION"
+if [[ -n "$ADDON_ROLE_ARN" && "$ADDON_ROLE_ARN" != "$ROLE_ARN" ]]; then
+    # Running pods keep the old role until they restart.
+    kubectl rollout restart deployment ebs-csi-controller -n kube-system
+    kubectl rollout status deployment ebs-csi-controller -n kube-system --timeout=300s
+fi
 
 echo "Installing nginx-ingress-controller..."
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.11.2/deploy/static/provider/aws/deploy.yaml
