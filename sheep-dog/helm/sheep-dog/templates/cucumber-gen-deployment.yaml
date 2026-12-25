@@ -16,6 +16,8 @@ spec:
         app: sheep-dog
         component: sheep-dog-cucumber-gen-svc
     spec:
+      securityContext:
+        {{- include "sheep-dog.podSecurityContext" 10001 | nindent 8 }}
       containers:
         - name: sheep-dog-cucumber-gen-svc
           image: "{{ .Values.images.cucumberGen.repository }}:{{ .Values.images.cucumberGen.tag }}"
@@ -41,6 +43,8 @@ spec:
               value: sheep-dog-umlmark-api-svc
             - name: SHEEPDOG_PORT
               value: "80"
+          securityContext:
+            {{- include "sheep-dog.containerSecurityContext" . | nindent 12 }}
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -60,6 +64,8 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
           volumeMounts:
+            - name: tmp-volume
+              mountPath: /tmp
             - name: logs-volume
               mountPath: /logs
             - name: repo-volume
@@ -72,6 +78,8 @@ spec:
               memory: "2Gi"
               cpu: "250m"
       volumes:
+        - name: tmp-volume
+          emptyDir: {}
         - name: logs-volume
           persistentVolumeClaim:
             claimName: sheep-dog-cucumber-gen-svc-pvc

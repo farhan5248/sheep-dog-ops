@@ -16,6 +16,8 @@ spec:
         app: sheep-dog
         component: sheep-dog-umlmark-api-svc
     spec:
+      securityContext:
+        {{- include "sheep-dog.podSecurityContext" 10001 | nindent 8 }}
       containers:
         - name: sheep-dog-umlmark-api-svc
           image: "{{ .Values.images.umlmarkApi.repository }}:{{ .Values.images.umlmarkApi.tag }}"
@@ -37,6 +39,8 @@ spec:
               value: artemis
             - name: SPRING_ARTEMIS_PASSWORD
               value: artemis
+          securityContext:
+            {{- include "sheep-dog.containerSecurityContext" . | nindent 12 }}
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -56,6 +60,8 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
           volumeMounts:
+            - name: tmp-volume
+              mountPath: /tmp
             - name: logs-volume
               mountPath: /logs
             - name: repo-volume
@@ -68,6 +74,8 @@ spec:
               memory: "2Gi"
               cpu: "250m"
       volumes:
+        - name: tmp-volume
+          emptyDir: {}
         - name: logs-volume
           persistentVolumeClaim:
             claimName: sheep-dog-umlmark-api-svc-pvc

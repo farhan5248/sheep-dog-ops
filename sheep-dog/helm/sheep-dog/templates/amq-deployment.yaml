@@ -16,10 +16,14 @@ spec:
         app: sheep-dog
         component: sheep-dog-amq
     spec:
+      securityContext:
+        {{- include "sheep-dog.podSecurityContext" 1001 | nindent 8 }}
       containers:
         - name: sheep-dog-amq
           image: "{{ .Values.images.amq.repository }}:{{ .Values.images.amq.tag }}"
           imagePullPolicy: {{ .Values.images.amq.pullPolicy | quote }}
+          securityContext:
+            {{- include "sheep-dog.containerSecurityContext" . | nindent 12 }}
           ports:
             - containerPort: 61616
               name: jms
@@ -50,9 +54,17 @@ spec:
             initialDelaySeconds: 60
             periodSeconds: 10
           volumeMounts:
+            - name: instance-volume
+              mountPath: /var/lib/artemis-instance
+            - name: tmp-volume
+              mountPath: /tmp
             - name: data-volume
               mountPath: /var/lib/artemis/data
       volumes:
+        - name: instance-volume
+          emptyDir: {}
+        - name: tmp-volume
+          emptyDir: {}
         - name: data-volume
           emptyDir: {}
 {{- end }}
