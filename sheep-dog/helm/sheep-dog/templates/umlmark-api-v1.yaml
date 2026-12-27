@@ -23,7 +23,7 @@ spec:
         {{- include "sheep-dog.podSecurityContext" 10001 | nindent 8 }}
       containers:
         - name: v1-sheep-dog-umlmark-api-svc
-          image: "{{ .Values.images.umlmarkApi.repository }}:1.79"
+          image: "{{ .Values.images.umlmarkApi.repository }}:1.80"
           imagePullPolicy: IfNotPresent
           env:
             - name: JAVA_OPTS

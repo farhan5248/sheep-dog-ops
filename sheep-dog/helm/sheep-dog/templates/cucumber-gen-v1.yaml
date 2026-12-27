@@ -22,7 +22,7 @@ spec:
         {{- include "sheep-dog.podSecurityContext" 10001 | nindent 8 }}
       containers:
         - name: v1-sheep-dog-cucumber-gen-svc
-          image: "{{ .Values.images.cucumberGen.repository }}:1.84"
+          image: "{{ .Values.images.cucumberGen.repository }}:1.85"
           imagePullPolicy: IfNotPresent
           env:
             - name: JAVA_OPTS

@@ -6,8 +6,7 @@
 ingress:
   host: qa.sheepdog.io
 
-# Runs version 1 of umlmark-api and cucumber-gen next to the latest version, under /v1 (sheep-dog-main#77). It's off
-# until both go to 2.0. Before turning it on, set the tags in templates/*-v1.yaml to the last 1.x releases. Only qa has
+# Runs version 1 of umlmark-api and cucumber-gen next to the latest version, under /v1 (sheep-dog-main#77). Only qa has
 # this switch, so builds on dev and int never start version 1.
 v1:
-  enabled: false
+  enabled: true
