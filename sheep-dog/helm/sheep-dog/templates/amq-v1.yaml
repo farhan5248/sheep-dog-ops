@@ -1,0 +1,91 @@
+{{- if (.Values.v1).enabled }}
+# The broker of version 1 (sheep-dog-main#77). Both versions of a service use the same queue names, so on one broker
+# they would take each other's files.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-sheep-dog-amq
+  labels:
+    app: sheep-dog
+    component: v1-sheep-dog-amq
+spec:
+  selector:
+    matchLabels:
+      component: v1-sheep-dog-amq
+  template:
+    metadata:
+      labels:
+        app: sheep-dog
+        component: v1-sheep-dog-amq
+    spec:
+      securityContext:
+        {{- include "sheep-dog.podSecurityContext" 1001 | nindent 8 }}
+      containers:
+        - name: v1-sheep-dog-amq
+          image: "{{ .Values.images.amq.repository }}:2.41.0"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            {{- include "sheep-dog.containerSecurityContext" . | nindent 12 }}
+          ports:
+            - containerPort: 61616
+              name: jms
+            - containerPort: 8161
+              name: console
+          env:
+            - name: ARTEMIS_USERNAME
+              value: artemis
+            - name: ARTEMIS_PASSWORD
+              value: artemis
+            - name: ENABLE_JMX_EXPORTER
+              value: "true"
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+          readinessProbe:
+            tcpSocket:
+              port: 61616
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 61616
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          volumeMounts:
+            - name: instance-volume
+              mountPath: /var/lib/artemis-instance
+            - name: tmp-volume
+              mountPath: /tmp
+            - name: data-volume
+              mountPath: /var/lib/artemis/data
+      volumes:
+        - name: instance-volume
+          emptyDir: {}
+        - name: tmp-volume
+          emptyDir: {}
+        - name: data-volume
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-sheep-dog-amq
+  labels:
+    app: sheep-dog
+    component: v1-sheep-dog-amq
+spec:
+  selector:
+    component: v1-sheep-dog-amq
+  ports:
+    - port: 61616
+      targetPort: 61616
+      name: jms
+    - port: 8161
+      targetPort: 8161
+      name: console
+  type: ClusterIP
+{{- end }}

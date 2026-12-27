@@ -16,6 +16,7 @@ helm/
       umlmark-api-*.yaml
       cucumber-gen-*.yaml
       mcp-*.yaml
+      *-v1.yaml         # version 1 of umlmark-api and cucumber-gen with a broker, switched on by v1.enabled
   helm-values/          # per-environment overrides (mimics old kustomize overlays/)
     values-dev.yaml
     values-qa.yaml
